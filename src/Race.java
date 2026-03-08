@@ -11,6 +11,7 @@ public abstract class Race {
         track.trackInfo();
 
         startCar(car);
+
         startLine(track);
 
         accelerateCar(car);
@@ -47,25 +48,22 @@ public abstract class Race {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("\nPit Stop Available!");
+        System.out.println("\n--- PIT STOP ---");
         System.out.println("Choose NOS (Resonac / Sema) or type NONE:");
 
         String choice = scanner.nextLine();
 
-        if(choice.equalsIgnoreCase("Resonac"))
-            return new ResonacNOS(car);
+        if(choice.equalsIgnoreCase("NONE")) {
+            System.out.println("No NOS applied.");
+            return car;
+        }
 
-        if(choice.equalsIgnoreCase("Sema"))
-            return new SemaNOS(car);
-
-        System.out.println("No NOS applied.");
-
-        return car;
+        return NOSFactory.applyNOS(choice, car);
     }
 
 
     protected void applyNos(Car car) {
-        System.out.println("Applying NOS boost...");
+        System.out.println("NOS boost applied!");
         car.accelerate();
     }
 
